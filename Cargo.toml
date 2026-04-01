@@ -1,0 +1,20 @@
+[package]
+name = "lexin-compiler"
+version = "0.1.0"
+edition = "2021"
+description = "Compiler for the Lexin language — a C-superset that transpiles to C99"
+
+[[bin]]
+name = "lexin"
+path = "src/main.rs"
+
+[lib]
+name = "lexin_compiler"
+path = "src/lib.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+
+[dev-dependencies]
+pretty_assertions = "1"
+

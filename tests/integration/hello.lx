@@ -1,0 +1,54 @@
+// hello.lx — Lexin "Hello, World!" integration test
+
+fn greet(string name) -> void {
+    // In real Lexin programs you would call lx_println_str(msg);
+    // For now we use the built-in print via the C runtime.
+    return;
+}
+
+fn add(int a, int b) -> int {
+    return a + b;
+}
+
+fn max(int a, int b) -> int {
+    return a > b ? a : b;
+}
+
+struct Point {
+    int x;
+    int y;
+}
+
+fn distance_sq(Point p) -> int {
+    return p.x * p.x + p.y * p.y;
+}
+
+class Animal {
+    string name;
+    virtual fn speak(self) -> string {
+        return "...";
+    }
+}
+
+class Dog extends Animal {
+    override fn speak(self) -> string {
+        return "Woof";
+    }
+}
+
+fn classify(int n) -> void {
+    match n {
+        0       => return;
+        1..10   => return;
+        _       => return;
+    }
+}
+
+fn main() -> int {
+    int x = add(3, 4);
+    int y = max(x, 10);
+    Point p = Point { x: 3, y: 4 };
+    int dsq = distance_sq(p);
+    classify(5);
+    return 0;
+}
